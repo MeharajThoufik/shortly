@@ -1,0 +1,37 @@
+package com.shotly.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "urls")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Url {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String longUrl;
+
+    @Version
+    private Long version;
+
+    @Column(unique = true, nullable = false)
+    private String shortCode;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    private LocalDateTime createdAt;
+    private LocalDateTime expiresAt;
+}
